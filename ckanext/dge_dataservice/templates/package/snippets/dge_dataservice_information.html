@@ -46,7 +46,7 @@
             
             {% block dataservice_access_service %}
               {% if (pkg_dict.endpoint_url and dict_fields[inc_dict.endpoint_url]) or
-              (pkg_dict.endpoint_descritpion and dict_fields[inc_dict.endpoint_descritpion]) or
+              (pkg_dict.endpoint_description and dict_fields[inc_dict.endpoint_description]) or
               (pkg_dict.page and dict_fields[inc_dict.page]) %}
                 <tbody>
                   <tr>
@@ -66,14 +66,14 @@
                     </tr>
                   {% endif %}
 
-                  {% if pkg_dict.endpoint_descritpion and dict_fields[inc_dict.endpoint_descritpion] %}
+                  {% if pkg_dict.endpoint_description and dict_fields[inc_dict.endpoint_description] %}
                     <tr>
                       <th class="large text--color-primary-dark">
-                        {{ h.scheming_language_text(dict_fields[inc_dict.endpoint_descritpion].label) }}
+                        {{ h.scheming_language_text(dict_fields[inc_dict.endpoint_description].label) }}
                       </th>
                       <td>
                         {% snippet 'scheming/display_snippets/multiple_uri_text.html',
-                        data=pkg_dict, field=dict_fields[inc_dict.endpoint_descritpion] %}
+                        data=pkg_dict, field=dict_fields[inc_dict.endpoint_description] %}
                       </td>
                     </tr>
                   {% endif %}

@@ -77,9 +77,12 @@ class DgeDataservicePlugin(plugins.SingletonPlugin, lib_plugins.DefaultTranslati
         
         lang_code = tk.request.environ['CKAN_LANG']
         facets_dict.clear()
-        facets_dict['is_hvd'] = plugins.toolkit._('High-Value Dataservice')
-        facets_dict['theme_id'] = plugins.toolkit._('Category')
+        facets_dict['access_type'] = plugins.toolkit._('Access type')
+        facets_dict['is_hvd'] = plugins.toolkit._('High-Value Datasets (HVD)')
+        facets_dict['theme_id'] = plugins.toolkit._('Sector')
+        facets_dict['administration_level'] = plugins.toolkit._('Administration level')
         facets_dict['publisher_display_name'] = plugins.toolkit._('Publisher')
+        
         tag_key = 'tags_' + lang_code
         facets_dict[tag_key] = plugins.toolkit._('Tag')
 
@@ -122,6 +125,10 @@ class DgeDataservicePlugin(plugins.SingletonPlugin, lib_plugins.DefaultTranslati
         if data_dict.get('type') == 'dataservice':
             data_dict.pop("dataservice_pkgs", None)
         
+        if ('editorial_note' in data_dict and data_dict['editorial_note'] == 'ES_PROTEGIDO'):
+            data_dict['access_type'] = 'Protected'
+        else:
+            data_dict['access_type'] = 'Open'
         return data_dict
     
     def before_search(self, search_params):
@@ -132,9 +139,9 @@ class DgeDataservicePlugin(plugins.SingletonPlugin, lib_plugins.DefaultTranslati
         '''
         fq = search_params.get('fq', '')
         filter = 'dataset_type:{0}'.format(DATASERVICE_TYPE_NAME)
+        
         if filter not in fq:
-            search_params.update({'fq': fq + " -" + filter})
+            fq = fq + " -" + filter
+        
+        search_params['fq'] = fq
         return search_params
-
-
-
